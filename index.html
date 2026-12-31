@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy New Year 2027 | Made by Arish Habib</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Poppins:wght@400;600;800&display=swap');
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+  }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1a002b, #3a0ca3, #7209b7, #f72585, #4cc9f0);
+    background-size: 400% 400%;
+    animation: bgShift 12s ease infinite;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  @keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Fireworks Canvas */
+  #fireworks {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Top Marquee Watermark */
+  .top-banner {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.45);
+    backdrop-filter: blur(8px);
+    padding: 8px 0;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    z-index: 10;
+    border-bottom: 2px solid rgba(255, 215, 0, 0.5);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .marquee-text {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee 16s linear infinite;
+    color: #ffd700;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Page Card */
+  .container {
+    position: relative;
+    z-index: 2;
+    width: 92%;
+    max-width: 580px;
+    min-height: 460px;
+    background: rgba(20, 10, 45, 0.72);
+    backdrop-filter: blur(18px);
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 28px;
+    padding: 30px 24px 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 30px rgba(247, 37, 133, 0.4);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    animation: popIn 0.5s ease;
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.88); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .page {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex: 1;
+  }
+
+  .page.active {
+    display: flex;
+    animation: fadeSlide 0.45s ease;
+  }
+
+  @keyframes fadeSlide {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2.3rem;
+    line-height: 1.15;
+    background: linear-gradient(90deg, #ffd700, #ff4d6d, #4cc9f0, #ffd700);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shine 3s linear infinite;
+  }
+
+  h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.7rem;
+    color: #ffd700;
+  }
+
+  @keyframes shine {
+    to { background-position: 200% center; }
+  }
+
+  p {
+    font-size: 1rem;
+    color: #f1f1f1;
+    line-height: 1.5;
+  }
+
+  .badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #ff007f, #ff7b00);
+    padding: 5px 14px;
+    border-radius: 50px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    box-shadow: 0 4px 15px rgba(255,0,127,0.4);
+  }
+
+  /* Wishing Letter Card */
+  .letter-card {
+    width: 100%;
+    text-align: left;
+    background: linear-gradient(160deg, rgba(255, 248, 225, 0.16), rgba(247, 37, 133, 0.16));
+    border: 2px solid rgba(255, 215, 0, 0.65);
+    border-radius: 20px;
+    padding: 18px 20px;
+    box-shadow: inset 0 0 24px rgba(255, 215, 0, 0.12);
+  }
+
+  .letter-card p {
+    font-size: 0.94rem;
+    color: #fff8e7;
+    margin-bottom: 10px;
+  }
+
+  .letter-card p:last-child {
+    margin-bottom: 0;
+    text-align: right;
+    color: #ffd700;
+    font-weight: 700;
+  }
+
+  /* Buttons */
+  .btn {
+    border: none;
+    cursor: pointer;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 12px 24px;
+    border-radius: 50px;
+    color: #fff;
+    background: linear-gradient(135deg, #ff007f, #7928ca);
+    box-shadow: 0 8px 20px rgba(255, 0, 127, 0.45);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn:hover {
+    transform: translateY(-3px) scale(1.04);
+    box-shadow: 0 12px 25px rgba(255, 0, 127, 0.65);
+  }
+
+  .btn-green {
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
+    font-size: 1.1rem;
+    padding: 14px 28px;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  /* Nav Bar */
+  .nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255,255,255,0.18);
+  }
+
+  .dots {
+    display: flex;
+    gap: 8px;
+  }
+
+  .dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    transition: 0.3s;
+  }
+
+  .dot.active {
+    background: #ffd700;
+    transform: scale(1.35);
+    box-shadow: 0 0 10px #ffd700;
+  }
+
+  /* Page 2: Runaway Gift Box */
+  .arena {
+    position: relative;
+    width: 100%;
+    height: 210px;
+    background: rgba(255,255,255,0.07);
+    border: 2px dashed rgba(255,215,0,0.4);
+    border-radius: 18px;
+    overflow: hidden;
+  }
+
+  #giftBtn {
+    position: absolute;
+    left: 42%;
+    top: 40%;
+    font-size: 2.6rem;
+    cursor: pointer;
+    transition: left 0.15s ease, top 0.15s ease;
+    filter: drop-shadow(0 0 10px gold);
+  }
+
+  /* Page 3: Luck Wheel */
+  .wheel-box {
+    background: rgba(0,0,0,0.35);
+    border: 2px solid #ffd700;
+    border-radius: 20px;
+    padding: 18px;
+    width: 100%;
+  }
+
+  #luckResult {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #4cc9f0;
+    min-height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Page 4: Reaction Tap Game */
+  .tap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .hole {
+    height: 70px;
+    background: rgba(255,255,255,0.1);
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+
+  .hole.active {
+    background: rgba(255, 215, 0, 0.35);
+    border-color: #ffd700;
+    transform: scale(1.06);
+  }
+
+  /* Input for Last Page */
+  textarea {
+    width: 100%;
+    border-radius: 16px;
+    border: 2px solid #ffd700;
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    padding: 12px 14px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.95rem;
+    resize: none;
+    outline: none;
+  }
+
+  textarea::placeholder {
+    color: rgba(255,255,255,0.65);
+  }
+
+  /* Footer Watermark */
+  .footer-credit {
+    position: fixed;
+    bottom: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #ffd700;
+    text-shadow: 0 0 10px #ff007f;
+    z-index: 10;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="top-banner">
+  <div class="marquee-text">
+    ✨ HAPPY NEW YEAR 2027 ✨ • MADE BY ARISH HABIB • FULL MASTI &amp; GAMES • MADE BY ARISH HABIB • PARTY TIME 🎉 • MADE BY ARISH HABIB
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- PAGE 1: WELCOME -->
+  <div class="page active" id="page1">
+    <span class="badge">🔥 SPECIAL EDITION BY ARISH HABIB 🔥</span>
+    <h1>Happy New Year<br>2027! 🎆</h1>
+    <p>Pichla saal gaya bhaad me! 😂<br>
+       Ab naya saal aaya hai full dhamaka, funny surprises aur mast games ke saath.<br>
+       <strong>Taiyaar ho?</strong></p>
+    <div style="font-size: 3rem;">🥳🎉🍾🎊</div>
+    <p style="font-size:0.9rem; color:#ffd700;">✨ Crafted with chaos by <b>Arish Habib</b> ✨</p>
+    <button class="btn" onclick="goToPage(2)">Chalo Shuru Karein 🚀</button>
+  </div>
+
+  <!-- PAGE 2: GAME 1 - CATCH THE RUNAWAY GIFT -->
+  <div class="page" id="page2">
+    <span class="badge">GAME 1 • MADE BY ARISH HABIB</span>
+    <h2>Pakad Ke Dikhao! 🎁</h2>
+    <p>Naye saal ka <strong>Secret Gift</strong> bhaag raha hai! Ispe click karke dikhao agar dam hai toh 😂</p>
+    <div class="arena" id="arena">
+      <div id="giftBtn">🎁</div>
+    </div>
+    <p id="giftMsg" style="color:#ffd700; font-weight:600;">Attempts: <span id="attempts">0</span></p>
+  </div>
+
+  <!-- PAGE 3: GAME 2 - FUNNY 2027 FORTUNE -->
+  <div class="page" id="page3">
+    <span class="badge">GAME 2 • MADE BY ARISH HABIB</span>
+    <h2>2027 Future Scanner 🔮</h2>
+    <p>Button dabao aur jaano is saal tumhare naseeb me kya likha hai (Arish Habib ki guarantee!)</p>
+    <div class="wheel-box">
+      <div id="luckResult">Button dabao aur apni kismat dekho!</div>
+    </div>
+    <button class="btn" onclick="spinLuck()">Scan My 2027 Luck 🎲</button>
+  </div>
+
+  <!-- PAGE 4: GAME 3 - CATCH THE PARTY EMOJI -->
+  <div class="page" id="page4">
+    <span class="badge">GAME 3 • MADE BY ARISH HABIB</span>
+    <h2>Laddu / Cake Catch! 🍰</h2>
+    <p>10 second me jitna ho sake <strong>🎂</strong> pe tap karo! Score: <strong id="score">0</strong> | Time: <strong id="time">10</strong>s</p>
+    <div class="tap-grid" id="tapGrid">
+      <div class="hole" onclick="whack(0)"></div>
+      <div class="hole" onclick="whack(1)"></div>
+      <div class="hole" onclick="whack(2)"></div>
+      <div class="hole" onclick="whack(3)"></div>
+      <div class="hole" onclick="whack(4)"></div>
+      <div class="hole" onclick="whack(5)"></div>
+    </div>
+    <button class="btn" id="startWhackBtn" onclick="startWhack()">Start Game ⚡</button>
+  </div>
+
+  <!-- PAGE 5: WISHING LETTER -->
+  <div class="page" id="page5">
+    <span class="badge">WISHING LETTER • MADE BY ARISH HABIB</span>
+    <h2>Dil Se New Year Letter 💌</h2>
+    <div class="letter-card">
+      <p>Happy New Year 2027! ✨</p>
+      <p>Umeed hai ye naya saal tumhari zindagi me dher saari khushiyan, sehat, success aur non-stop hasi leke aaye. Purane saal ki saari tension yahin chhod do aur 2027 me naye sapne poore karo.</p>
+      <p>Chahe din ho ya raat, masti ho ya serious waqt — bas muskurate rehna!</p>
+      <p>— With love &amp; masti, Arish Habib</p>
+    </div>
+    <button class="btn" onclick="goToPage(6)">Aage Chalo (Demand Page) 🎁</button>
+  </div>
+
+  <!-- PAGE 6: DIRECT WHATSAPP MESSAGE -->
+  <div class="page" id="page6">
+    <span class="badge">FINAL PAGE • MADE BY ARISH HABIB</span>
+    <h2>Aapko Kya Chahiye? 💌</h2>
+    <p>Naye saal ke mauke par <strong>Arish Habib</strong> ki taraf se seedha offer!<br>
+       Jo bhi gift, party ya wish chahiye, neeche likho aur seedha mere WhatsApp pe bhej do 👇</p>
+    <textarea id="wishText" rows="3" placeholder="Yahan likho: Aapko kya chahiye New Year me? (e.g. Party, Gift, Chocolate...)"></textarea>
+    <button class="btn btn-green" onclick="sendWhatsApp()">📲 Send Direct to Arish Habib</button>
+    <p style="font-size:0.8rem; color:#ffd700;">Made with ❤️ by <b>Arish Habib</b></p>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <div class="nav-bar">
+    <button class="btn" style="padding:8px 16px; font-size:0.85rem;" onclick="prevPage()">⬅ Back</button>
+    <div class="dots">
+      <div class="dot active" id="dot1"></div>
+      <div class="dot" id="dot2"></div>
+      <div class="dot" id="dot3"></div>
+      <div class="dot" id="dot4"></div>
+      <div class="dot" id="dot5"></div>
+      <div class="dot" id="dot6"></div>
+    </div>
+    <button class="btn" style="padding:8px 16px; font-size:0.85rem;" onclick="nextPage()">Next ➡</button>
+  </div>
+
+</div>
+
+<div class="footer-credit">⚡ 100% MADE BY ARISH HABIB • HAPPY NEW YEAR 2027 ⚡</div>
+
+<script>
+  // ====== APNA WHATSAPP NUMBER (91 ke saath) ======
+  const ARISH_NUMBER = "919450591475";
+
+  // ====== PAGE NAVIGATION ======
+  let currentPage = 1;
+  const totalPages = 6;
+
+  function goToPage(n) {
+    document.getElementById(`page${currentPage}`).classList.remove("active");
+    document.getElementById(`dot${currentPage}`).classList.remove("active");
+    currentPage = n;
+    document.getElementById(`page${currentPage}`).classList.add("active");
+    document.getElementById(`dot${currentPage}`).classList.add("active");
+    launchBurst(window.innerWidth / 2, window.innerHeight / 3);
+  }
+
+  function nextPage() {
+    if (currentPage < totalPages) goToPage(currentPage + 1);
+  }
+
+  function prevPage() {
+    if (currentPage > 1) goToPage(currentPage - 1);
+  }
+
+  // ====== GAME 1: RUNAWAY GIFT ======
+  const giftBtn = document.getElementById("giftBtn");
+  const arena = document.getElementById("arena");
+  let attempts = 0;
+
+  function moveGift() {
+    attempts++;
+    document.getElementById("attempts").innerText = attempts;
+    const maxX = arena.clientWidth - 60;
+    const maxY = arena.clientHeight - 60;
+    giftBtn.style.left = Math.floor(Math.random() * maxX) + "px";
+    giftBtn.style.top = Math.floor(Math.random() * maxY) + "px";
+
+    if (attempts === 5) {
+      document.getElementById("giftMsg").innerHTML = "Haha itna slow? 😅 Next game pe jao! (Attempts: 5)";
+    }
+  }
+
+  giftBtn.addEventListener("mouseover", moveGift);
+  giftBtn.addEventListener("touchstart", moveGift);
+  giftBtn.addEventListener("click", () => {
+    document.getElementById("giftMsg").innerHTML = "🎉 Wah champion! Gift pakad liya! Ab Arish Habib se party maango!";
+    launchBurst(window.innerWidth / 2, window.innerHeight / 2);
+  });
+
+  // ====== GAME 2: FUNNY FORTUNE ======
+  const fortunes = [
+    "💰 Bank account me ₹10 nahi, ₹10 Crore aane wale hain! (Sapne me)",
+    "🍕 Is saal tumhe Arish Habib ki taraf se 1 samosa milega (shart: khud leke aana)",
+    "😍 Koi tumse pyaar karne wala hai... shaayad tumhari neend!",
+    "🚀 2027 me itni tarakki hogi ki Wi-Fi bhi tumse password maangega!",
+    "😂 Phone ki battery hamesha 1% zyada chalegi!",
+    "👑 King/Queen energy confirmed! Bas subah jaldi uthna seekh lo."
+  ];
+
+  function spinLuck() {
+    const res = document.getElementById("luckResult");
+    res.innerText = "Scanning... 🔮";
+    setTimeout(() => {
+      const pick = fortunes[Math.floor(Math.random() * fortunes.length)];
+      res.innerText = pick;
+      launchBurst(window.innerWidth / 2, window.innerHeight / 2);
+    }, 600);
+  }
+
+  // ====== GAME 3: CAKE CATCH ======
+  let whackScore = 0;
+  let whackTime = 10;
+  let activeHole = -1;
+  let whackTimer, moleTimer;
+
+  function startWhack() {
+    whackScore = 0;
+    whackTime = 10;
+    document.getElementById("score").innerText = whackScore;
+    document.getElementById("time").innerText = whackTime;
+    document.getElementById("startWhackBtn").disabled = true;
+
+    clearInterval(whackTimer);
+    clearInterval(moleTimer);
+
+    moleTimer = setInterval(() => {
+      const holes = document.querySelectorAll(".hole");
+      holes.forEach(h => { h.innerText = ""; h.classList.remove("active"); });
+      activeHole = Math.floor(Math.random() * 6);
+      holes[activeHole].innerText = "🎂";
+      holes[activeHole].classList.add("active");
+    }, 650);
+
+    whackTimer = setInterval(() => {
+      whackTime--;
+      document.getElementById("time").innerText = whackTime;
+      if (whackTime <= 0) {
+        clearInterval(whackTimer);
+        clearInterval(moleTimer);
+        document.querySelectorAll(".hole").forEach(h => { h.innerText = ""; h.classList.remove("active"); });
+        activeHole = -1;
+        document.getElementById("startWhackBtn").disabled = false;
+        alert(`Time Up! Tumhara Score: ${whackScore} 🎂 (Made by Arish Habib)`);
+      }
+    }, 1000);
+  }
+
+  function whack(index) {
+    if (index === activeHole) {
+      whackScore++;
+      document.getElementById("score").innerText = whackScore;
+      activeHole = -1;
+      document.querySelectorAll(".hole")[index].innerText = "💥";
+    }
+  }
+
+  // ====== DIRECT WHATSAPP MESSAGE ======
+  function sendWhatsApp() {
+    const customMsg = document.getElementById("wishText").value.trim();
+    const finalMsg = customMsg
+      ? `Happy New Year 2027 Arish Habib! 🎉\nAapko kya chahiye New Year me? Mera jawab: ${customMsg}`
+      : `Happy New Year 2027 Arish Habib! 🎉\nAapko kya chahiye New Year me? Batao jaldi! 😄`;
+    const url = `https://wa.me/${ARISH_NUMBER}?text=${encodeURIComponent(finalMsg)}`;
+    window.open(url, "_blank");
+  }
+
+  // ====== FIREWORKS ANIMATION ======
+  const canvas = document.getElementById("fireworks");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  window.addEventListener("resize", () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  let particles = [];
+  function launchBurst(x, y) {
+    const colors = ["#ffd700", "#ff007f", "#00f5d4", "#4cc9f0", "#ff7b00", "#ffffff"];
+    for (let i = 0; i < 35; i++) {
+      particles.push({
+        x, y,
+        vx: (Math.random() - 0.5) * 9,
+        vy: (Math.random() - 0.5) * 9,
+        alpha: 1,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        size: Math.random() * 4 + 2
+      });
+    }
+  }
+
+  setInterval(() => {
+    launchBurst(Math.random() * canvas.width, Math.random() * (canvas.height * 0.6));
+  }, 1500);
+
+  function animateFireworks() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles.forEach((p, i) => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.08;
+      p.alpha -= 0.018;
+      if (p.alpha <= 0) particles.splice(i, 1);
+      else {
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animateFireworks);
+  }
+  animateFireworks();
+</script>
+
+</body>
+</html>
